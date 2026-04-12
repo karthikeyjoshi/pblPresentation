@@ -8,11 +8,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
 
@@ -39,7 +36,10 @@
     <style>
         body { background-color: #050505; color: #e5e5e5; }
         .glass { background: rgba(20, 20, 20, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.05); }
-        .neon-glow { box-shadow: 0 0 20px rgba(59, 130, 246, 0.15); }
+        .neon-glow { box-shadow: 0 0 30px rgba(59, 130, 246, 0.1); }
+        .neon-glow-green { box-shadow: 0 0 30px rgba(16, 185, 129, 0.1); }
+        .neon-glow-purple { box-shadow: 0 0 30px rgba(168, 85, 247, 0.1); }
+        .neon-glow-orange { box-shadow: 0 0 30px rgba(249, 115, 22, 0.1); }
         pre { margin: 0; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #0a0a0a; }
@@ -49,18 +49,19 @@
             linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
             background-size: 30px 30px;
         }
-        
+        .cursor-blink { animation: blink 1s step-end infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
     </style>
 </head>
 <body class="antialiased selection:bg-blue-500 selection:text-white relative">
 
-    <div class="fixed bottom-6 left-6 z-50 bg-black/80 backdrop-blur-md border border-white/10 rounded-full pl-4 pr-5 py-2 flex items-center gap-3 shadow-2xl transition hover:border-blue-500/50 group cursor-default">
+    <div class="fixed bottom-6 left-6 z-50 bg-black/80 backdrop-blur-md border border-white/10 rounded-full pl-4 pr-5 py-2 flex items-center gap-3 shadow-2xl transition hover:border-blue-500/50 group cursor-default hidden sm:flex">
         <div class="relative">
             <div class="w-2 h-2 bg-green-500 rounded-full"></div>
             <div class="absolute inset-0 w-2 h-2 bg-green-500 rounded-full animate-ping opacity-75"></div>
         </div>
         <div class="flex flex-col leading-none">
-            <span class="font-mono text-[10px] text-gray-500 uppercase tracking-wider group-hover:text-blue-400 transition">Session Uptime</span>
+            <span class="font-mono text-[10px] text-gray-500 uppercase tracking-wider group-hover:text-blue-400 transition">Daemon Uptime</span>
             <span id="session-timer" class="font-mono text-sm font-bold text-white">00:00:00</span>
         </div>
     </div>
@@ -69,15 +70,15 @@
         <div class="max-w-screen-2xl mx-auto px-6 py-3 flex justify-between items-center">
             <div class="flex items-center gap-4">
                 <div>
-                    <h1 class="font-bold tracking-tight text-lg">BSH <span class="text-xs text-gray-500 font-mono ml-2">v0.2.0-beta</span></h1>
+                    <h1 class="font-bold tracking-tight text-lg">BSH <span class="text-xs text-blue-400 font-mono ml-2 border border-blue-500/30 bg-blue-500/10 px-2 py-0.5 rounded">v0.3.1</span></h1>
                     <p class="text-[10px] text-gray-500 uppercase tracking-widest">Better Shell History</p>
                 </div>
             </div>
             
             <div class="hidden lg:flex gap-6 text-xs font-mono text-gray-400">
-                <a href="#benchmark-lab" class="hover:text-white transition">/benchmark_lab</a>
+                <a href="#features" class="hover:text-white transition">/features</a>
                 <a href="#architecture" class="hover:text-white transition">/architecture</a>
-                <a href="#schema" class="hover:text-white transition">/sql_schema</a>
+                <a href="#benchmark-lab" class="hover:text-blue-400 transition">/benchmarks (New Data)</a>
                 <a href="#install" class="hover:text-white transition">/install</a>
             </div>
 
@@ -98,8 +99,8 @@
         <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-transparent to-dark pointer-events-none"></div>
         
         <div class="max-w-7xl mx-auto relative z-10 text-center">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-500/20 bg-green-500/10 text-green-400 text-xs font-mono mb-8">
-                Reg. No: 2427030603
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-500/20 bg-blue-500/10 text-blue-400 text-xs font-mono mb-8">
+                <i class="fa-solid fa-bolt"></i> Available now on Homebrew & AUR
             </div>
             
             <h1 class="text-6xl md:text-8xl font-black tracking-tighter mb-4 pb-4 leading-tight bg-clip-text text-transparent bg-gradient-to-b from-white to-gray-600">
@@ -116,8 +117,8 @@
 
             <div class="flex flex-col sm:flex-row justify-center gap-4">
                 <div class="bg-gray-900 border border-gray-700 rounded-lg p-1 flex items-center">
-                    <code class="px-4 py-2 text-sm font-mono text-gray-300">git clone https://github.com/joshikarthikey/bsh</code>
-                    <button onclick="navigator.clipboard.writeText('git clone https://github.com/joshikarthikey/bsh')" class="p-2 hover:bg-gray-800 rounded text-gray-400 hover:text-white transition">
+                    <code class="px-4 py-2 text-sm font-mono text-gray-300">brew install karthikeyjoshi/bsh/bsh</code>
+                    <button onclick="navigator.clipboard.writeText('brew install karthikeyjoshi/bsh/bsh')" class="p-2 hover:bg-gray-800 rounded text-gray-400 hover:text-white transition">
                         <i class="fa-regular fa-copy"></i>
                     </button>
                 </div>
@@ -125,54 +126,174 @@
         </div>
     </header>
 
-    <section id="demo" class="py-20 border-y border-white/5 bg-panel">
+    <section id="features" class="py-20 border-y border-white/5 bg-panel">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-10">
-                <div>
-                    <h2 class="text-3xl font-bold mb-2 text-white">The Experience Gap</h2>
-                    <p class="text-gray-400 text-sm">Interactive comparison using TryCLI technology.</p>
-                </div>
-                <div class="flex gap-2 text-xs font-mono">
-                    <span class="px-2 py-1 rounded bg-red-500/10 text-red-400 border border-red-500/20">Legacy Mode</span>
-                    <span class="px-2 py-1 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">BSH Enhanced</span>
-                </div>
+            <div class="mb-12 text-center md:text-left">
+                <h2 class="text-3xl font-bold mb-2 text-white">IntelliSense for your Terminal</h2>
+                <p class="text-gray-400 text-sm">Stop using <code class="text-white">Ctrl+R</code>. Let BSH predict your next move.</p>
             </div>
 
-            <div class="overflow-x-auto pb-6">
-                <div class="flex gap-8 min-w-max mx-auto">
-                    
-                    <div class="flex flex-col h-[550px] w-[850px]">
-                        <div class="bg-[#2d2d2d] rounded-t-lg px-4 py-2 flex items-center border-b border-black">
-                            <div class="flex gap-2">
-                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
-                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
-                            </div>
-                            <div class="mx-auto text-xs text-gray-400 font-mono">user@mac: ~ (zsh)</div>
+            <div class="grid lg:grid-cols-2 gap-8">
+                
+                <div class="flex flex-col h-full">
+                    <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-code-branch text-purple-400"></i> Git Branch Context
+                    </h3>
+                    <p class="text-sm text-gray-400 mb-4">Filters suggestions based on your active Git branch. Commands executed while checked out to `feature/ui` stay isolated to `feature/ui`.</p>
+                    <div class="bg-[#050505] rounded-lg border border-gray-800 font-mono text-sm overflow-hidden shadow-2xl neon-glow-purple flex-1">
+                        <div class="bg-[#1a1a1a] px-4 py-2 flex items-center gap-2 border-b border-gray-800">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            <div class="mx-auto text-xs text-gray-500">karthikey@mac — zsh</div>
                         </div>
-                        <div class="flex-1 bg-black border-x border-b border-[#333] rounded-b-lg relative overflow-hidden group">
-                            <iframe src="https://trycli.com/e/55459f7b-54cf-452b-9c80-6f0c21b44fcb" width="100%" height="500px" frameborder="0" allowtransparency="true" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
-                            <div class="w-full h-full z-10 relative pointer-events-none group-hover:pointer-events-auto">
-                                </div>
+                        <div class="p-5 text-gray-300 leading-loose">
+                            <div class="flex items-center">
+                                <span class="text-green-400">~/web-app</span> 
+                                <span class="text-blue-400 ml-2">git:(<span class="text-purple-400">feature/auth</span>)</span> 
+                                <span class="text-gray-500 ml-2">%</span> 
+                                <span class="text-white ml-2">npm run<span class="bg-gray-300 w-2 h-4 inline-block align-middle ml-0.5 cursor-blink"></span></span>
+                            </div>
+                            <pre class="text-gray-400 mt-2">
+╭ BSH: Branch (feature/auth) ─────╮
+│ 1: npm run test:auth:watch      │
+│ 2: npm run build:middleware     │
+│ 3: npm run lint --fix           │
+╰─────────────────────────────────╯</pre>
                         </div>
                     </div>
+                </div>
 
-                    <div class="flex flex-col h-[550px] w-[850px]">
-                        <div class="bg-[#1e1e1e] rounded-t-lg px-4 py-2 flex items-center border-b border-blue-900/30">
-                            <div class="flex gap-2">
-                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
-                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
-                            </div>
-                            <div class="mx-auto text-xs text-blue-400 font-mono">user@mac: ~/project (bsh-daemon)</div>
+                <div class="flex flex-col h-full">
+                    <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-filter text-green-400"></i> The Success Filter [Ctrl+F]
+                    </h3>
+                    <p class="text-sm text-gray-400 mb-4">BSH tracks exit codes in the background. Toggle the Success Filter to instantly hide typos and commands that previously failed.</p>
+                    <div class="bg-[#050505] rounded-lg border border-gray-800 font-mono text-sm overflow-hidden shadow-2xl neon-glow-green flex-1">
+                        <div class="bg-[#1a1a1a] px-4 py-2 flex items-center gap-2 border-b border-gray-800">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            <div class="mx-auto text-xs text-gray-500">karthikey@mac — zsh</div>
                         </div>
-                        <div class="flex-1 bg-[#050505] border-x border-b border-blue-900/30 rounded-b-lg relative overflow-hidden neon-glow group">
-                            <iframe src="https://trycli.com/e/ac78ed43-16bc-44ae-9b57-071588cdf743" width="100%" height="500px" frameborder="0" allowtransparency="true" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
-                            <div class="w-full h-full z-10 relative pointer-events-none group-hover:pointer-events-auto">
-                                </div>
+                        <div class="p-5 text-gray-300 leading-loose">
+                            <div class="flex items-center">
+                                <span class="text-green-400">~</span> 
+                                <span class="text-gray-500 ml-2">%</span> 
+                                <span class="text-white ml-2">docker<span class="bg-gray-300 w-2 h-4 inline-block align-middle ml-0.5 cursor-blink"></span></span>
+                            </div>
+                            <pre class="text-gray-400 mt-2">
+╭ BSH: Global <span class="text-green-400 font-bold">[OK]</span> ───────────────╮
+│ <span class="text-gray-600 line-through">1: dokcer compose up -d</span>         │
+│ 1: docker compose up -d         │
+│ <span class="text-gray-600 line-through">2: docker exe -it db bash</span>       │
+│ 2: docker exec -it db bash      │
+╰─────────────────────────────────╯</pre>
                         </div>
                     </div>
+                </div>
 
+                <div class="flex flex-col h-full mt-8">
+                    <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                        <i class="fa-regular fa-folder-open text-orange-400"></i> Directory Scope [Alt+Arrows]
+                    </h3>
+                    <p class="text-sm text-gray-400 mb-4">Working in a monorepo? Cycle to Directory Scope to only see commands that were executed inside your exact current working directory.</p>
+                    <div class="bg-[#050505] rounded-lg border border-gray-800 font-mono text-sm overflow-hidden shadow-2xl neon-glow-orange flex-1">
+                        <div class="bg-[#1a1a1a] px-4 py-2 flex items-center gap-2 border-b border-gray-800">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            <div class="mx-auto text-xs text-gray-500">karthikey@mac — zsh</div>
+                        </div>
+                        <div class="p-5 text-gray-300 leading-loose">
+                            <div class="flex items-center">
+                                <span class="text-green-400">~/bsh/build</span> 
+                                <span class="text-gray-500 ml-2">%</span> 
+                                <span class="text-white ml-2">cmake<span class="bg-gray-300 w-2 h-4 inline-block align-middle ml-0.5 cursor-blink"></span></span>
+                            </div>
+                            <pre class="text-gray-400 mt-2">
+╭ BSH: Directory (build) ─────────╮
+│ 1: cmake -G Ninja ..            │
+│ 2: cmake --build . --target bsh │
+│ 3: cmake --clean-first .        │
+╰─────────────────────────────────╯</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col h-full mt-8">
+                    <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-blue-400"></i> Live Arrow Cycling
+                    </h3>
+                    <p class="text-sm text-gray-400 mb-4">Bind your Up/Down arrows to directly cycle through BSH's FTS5 predictions right inside your prompt buffer, without executing.</p>
+                    <div class="bg-[#050505] rounded-lg border border-gray-800 font-mono text-sm overflow-hidden shadow-2xl neon-glow flex-1">
+                        <div class="bg-[#1a1a1a] px-4 py-2 flex items-center gap-2 border-b border-gray-800">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            <div class="mx-auto text-xs text-gray-500">karthikey@mac — zsh</div>
+                        </div>
+                        <div class="p-5 text-gray-300 leading-loose">
+                            <div class="flex items-center text-gray-600 mb-1">
+                                <span class="text-green-400/50">~/bsh</span> % ssh 
+                            </div>
+                            <div class="flex items-center text-gray-500 mb-1">
+                                <span class="text-green-400/80">~/bsh</span> % ssh karthikey@192.168.1.100
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-green-400">~/bsh</span> 
+                                <span class="text-gray-500 ml-2">%</span> 
+                                <span class="text-white ml-2">ssh -i ~/.ssh/prod-key user@10.0.0.5<span class="bg-gray-300 w-2 h-4 inline-block align-middle ml-0.5 cursor-blink"></span></span>
+                            </div>
+                            <div class="text-xs text-blue-400 mt-4 italic"><i class="fa-solid fa-arrow-up"></i> Pressing Up Arrow cycles through context matches automatically</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="architecture" class="py-24 bg-[#0a0a0a] border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between mb-12">
+                <div>
+                    <h2 class="text-3xl font-bold text-white flex items-center gap-3">
+                        System Internals
+                    </h2>
+                    <p class="text-gray-400 mt-2">Zero-fork architecture. BSH runs natively in your shell process.</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-4 mb-20 font-mono text-xs">
+                <div class="p-6 rounded border border-blue-500/50 bg-blue-900/10 text-center w-48">
+                    <i class="fa-solid fa-terminal text-2xl mb-2 text-blue-400"></i><br>
+                    <span class="text-white">Zsh Native Hook</span><br>
+                    <span class="text-[10px] text-gray-500">zsh/net/socket</span>
+                </div>
+                <div class="h-10 w-0.5 bg-gray-600 md:w-10 md:h-0.5 flex items-center justify-center">
+                    <i class="fa-solid fa-arrow-right text-gray-600 hidden md:block"></i>
+                </div>
+                <div class="p-4 rounded border border-gray-600 bg-gray-800 text-center w-40">
+                    <i class="fa-solid fa-network-wired text-2xl mb-2 text-gray-400"></i><br>
+                    <span class="text-white">Unix Socket</span><br>
+                    <span class="text-[10px] text-gray-500">/tmp/bsh.sock</span>
+                </div>
+                <div class="h-10 w-0.5 bg-gray-600 md:w-10 md:h-0.5 flex items-center justify-center">
+                    <i class="fa-solid fa-arrow-right text-gray-600 hidden md:block"></i>
+                </div>
+                <div class="p-6 rounded border border-green-500/50 bg-green-900/10 text-center w-40">
+                    <i class="fa-solid fa-server text-2xl mb-2 text-green-400"></i><br>
+                    <span class="text-white">Daemon</span><br>
+                    <span class="text-[10px] text-gray-500">src/daemon.cpp</span>
+                </div>
+                <div class="h-10 w-0.5 bg-gray-600 md:w-10 md:h-0.5 flex items-center justify-center">
+                    <i class="fa-solid fa-arrow-right text-gray-600 hidden md:block"></i>
+                </div>
+                <div class="p-6 rounded border border-yellow-500/50 bg-yellow-900/10 text-center w-40">
+                    <i class="fa-solid fa-database text-2xl mb-2 text-yellow-400"></i><br>
+                    <span class="text-white">SQLite FTS5</span><br>
+                    <span class="text-[10px] text-gray-500">history.db</span>
                 </div>
             </div>
         </div>
@@ -182,11 +303,10 @@
         <div class="max-w-screen-2xl mx-auto">
             <div class="mb-12 border-l-4 border-blue-500 pl-6">
                 <h2 class="text-4xl font-bold text-white mb-2">Performance Laboratory</h2>
-                <p class="text-gray-400 font-mono text-sm">Hardware: MacBook Air (M4) | OS: macOS Sequoia | Env: Zsh 5.9</p>
+                <p class="text-gray-400 font-mono text-sm">Hardware: MacBook Air (M4) | OS: macOS Sequoia | Target: 500k High-Entropy Commands</p>
             </div>
 
             <div class="grid xl:grid-cols-3 gap-10">
-                
                 <div class="xl:col-span-1 bg-[#0d0d0d] rounded-lg border border-gray-800 p-4 font-mono text-xs h-[500px] overflow-y-auto">
                     <div class="flex justify-between text-gray-500 mb-4 sticky top-0 bg-[#0d0d0d] pb-2 border-b border-gray-800">
                         <span>benchmark.py output</span>
@@ -196,53 +316,48 @@
 (base) karthikey@Karthikeys-MacBook-Air bsh % python benchmark.py
 
 <span class="text-blue-400">=== Benchmarking Size: 10000 ===</span>
-[-] Generating 10000 commands...
- -> [BSH] Setup...
+[-] Generating 10000 highly variable commands...
+ -> [BSH] Setup & Import...
  -> [BSH] Measuring...
-    <span class="text-green-400 font-bold">BSH: 2.24 ms</span>
- -> [Atuin] Setup...
- [................] 10000/10000
+    <span class="text-green-400 font-bold">BSH: 2.53 ms</span>
+ -> [Atuin] Setup & Import...
+██████████████████████████████████████ 10000/10000
  -> [Atuin] Measuring...
-    Atuin: 10.88 ms
+    Atuin: 8.16 ms
  -> [FZF] Measuring...
-    FZF: 7.63 ms
+    FZF: 5.95 ms
  -> [Grep] Measuring...
-    Grep: 3.96 ms
-
-<span class="text-blue-400">=== Benchmarking Size: 50000 ===</span>
-[-] Generating 50000 commands...
- -> [BSH] Measuring...
-    <span class="text-green-400 font-bold">BSH: 2.23 ms</span>
- -> [Atuin] Measuring...
-    Atuin: 10.89 ms
- -> [FZF] Measuring...
-    FZF: 13.47 ms
- -> [Grep] Measuring...
-    Grep: 11.51 ms
+    Grep: 4.70 ms
 
 <span class="text-blue-400">=== Benchmarking Size: 100000 ===</span>
-[-] Generating 100000 commands...
+[-] Generating 100000 highly variable commands...
+ -> [BSH] Setup & Import...
  -> [BSH] Measuring...
-    <span class="text-green-400 font-bold">BSH: 2.47 ms</span>
+    <span class="text-green-400 font-bold">BSH: 3.64 ms</span>
+ -> [Atuin] Setup & Import...
+██████████████████████████████████████ 100000/100000
  -> [Atuin] Measuring...
-    Atuin: 11.06 ms
+    Atuin: 9.00 ms
  -> [FZF] Measuring...
-    FZF: 23.14 ms
+    FZF: 23.80 ms
  -> [Grep] Measuring...
-    Grep: 18.81 ms
+    Grep: 34.61 ms
 
 <span class="text-blue-400">=== Benchmarking Size: 500000 ===</span>
-[-] Generating 500000 commands...
+[-] Generating 500000 highly variable commands...
+ -> [BSH] Setup & Import...
  -> [BSH] Measuring...
-    <span class="text-green-400 font-bold">BSH: 2.63 ms</span>
+    <span class="text-green-400 font-bold">BSH: 5.31 ms</span>
+ -> [Atuin] Setup & Import...
+██████████████████████████████████████ 500000/500000 
  -> [Atuin] Measuring...
-    Atuin: 12.97 ms
+    Atuin: 15.58 ms
  -> [FZF] Measuring...
-    <span class="text-red-400">FZF: 109.65 ms</span>
+    <span class="text-red-400">FZF: 126.97 ms</span>
  -> [Grep] Measuring...
-    <span class="text-red-400">Grep: 84.41 ms</span>
+    <span class="text-red-400">Grep: 236.74 ms</span>
 
-Generating graph: benchmark_safe_all.png
+Generating graph: /Users/karthikey/bsh/benchmark/benchmark_realistic_all.png
 Done.</pre>
                 </div>
 
@@ -258,213 +373,72 @@ Done.</pre>
                         <div class="bg-gray-900 p-4 rounded-lg border border-gray-800">
                             <div class="text-gray-500 text-xs mb-1">Time Complexity</div>
                             <div class="text-green-400 font-mono text-xl">O(log N)*</div>
-                            <div class="text-[10px] text-gray-600 mt-2">*Effective with FTS5 Index</div>
+                            <div class="text-[10px] text-gray-600 mt-2">*SQLite FTS5 Token Index</div>
                         </div>
-                        <div class="bg-gray-900 p-4 rounded-lg border border-gray-800">
+                        <div class="bg-gray-900 p-4 rounded-lg border border-blue-900/50">
                             <div class="text-gray-500 text-xs mb-1">IPC Mechanism</div>
-                            <div class="text-white font-mono text-xl">UDS</div>
-                            <div class="text-[10px] text-gray-600 mt-2">Unix Domain Socket</div>
+                            <div class="text-blue-400 font-mono text-xl">Native Socket</div>
+                            <div class="text-[10px] text-gray-600 mt-2">Zero-fork Zsh load</div>
                         </div>
                         <div class="bg-gray-900 p-4 rounded-lg border border-gray-800">
                             <div class="text-gray-500 text-xs mb-1">Latency (500k rows)</div>
-                            <div class="text-blue-400 font-mono text-xl">2.63ms</div>
-                            <div class="text-[10px] text-gray-600 mt-2">vs 109ms (FZF)</div>
+                            <div class="text-green-400 font-mono text-xl">5.31ms</div>
+                            <div class="text-[10px] text-gray-600 mt-2">vs 236ms (Grep I/O)</div>
                         </div>
                         <div class="bg-gradient-to-br from-blue-900/20 to-purple-900/20 p-4 rounded-lg border border-blue-500/20">
                             <div class="text-blue-400 text-xs mb-1">YOU SAVE</div>
                             <div class="text-white font-mono text-xl" id="ms-saved">0</div>
-                            <div class="text-[10px] text-gray-400 mt-2">ms per keystroke</div>
+                            <div class="text-[10px] text-gray-400 mt-2">ms per keystroke (Avg)</div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="architecture" class="py-24 bg-[#0a0a0a] border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-6">
-            <h2 class="text-3xl font-bold mb-12 text-white">System Internals</h2>
-            
-            <div class="flex flex-col md:flex-row justify-center items-center gap-4 mb-20 font-mono text-xs">
-                <div class="p-6 rounded border border-gray-600 bg-gray-800 text-center w-40">
-                    <i class="fa-solid fa-terminal text-2xl mb-2 text-gray-400"></i><br>
-                    <span class="text-white">Client (Binary)</span><br>
-                    <span class="text-[10px] text-gray-500">src/client.cpp</span>
-                </div>
-                <div class="h-10 w-0.5 bg-gray-600 md:w-10 md:h-0.5"></div>
-                <div class="p-4 rounded border border-blue-500/50 bg-blue-900/10 text-center w-40">
-                    <i class="fa-solid fa-network-wired text-2xl mb-2 text-blue-400"></i><br>
-                    <span class="text-white">Unix Socket</span><br>
-                    <span class="text-[10px] text-gray-500">/tmp/bsh.sock</span>
-                </div>
-                <div class="h-10 w-0.5 bg-gray-600 md:w-10 md:h-0.5"></div>
-                <div class="p-6 rounded border border-green-500/50 bg-green-900/10 text-center w-40">
-                    <i class="fa-solid fa-server text-2xl mb-2 text-green-400"></i><br>
-                    <span class="text-white">Daemon</span><br>
-                    <span class="text-[10px] text-gray-500">src/daemon.cpp</span>
-                </div>
-                <div class="h-10 w-0.5 bg-gray-600 md:w-10 md:h-0.5"></div>
-                <div class="p-6 rounded border border-yellow-500/50 bg-yellow-900/10 text-center w-40">
-                    <i class="fa-solid fa-database text-2xl mb-2 text-yellow-400"></i><br>
-                    <span class="text-white">SQLite FTS5</span><br>
-                    <span class="text-[10px] text-gray-500">history.db</span>
-                </div>
-            </div>
-
-            <div class="grid lg:grid-cols-2 gap-12">
-                
-                <div id="schema">
-                    <h3 class="text-xl font-bold mb-4 text-yellow-500">The Database Schema</h3>
-                    <p class="text-gray-400 mb-4 text-sm">We normalize data into <code class="text-white">commands</code> (unique strings) and <code class="text-white">executions</code> (contextual metadata). This reduces DB size by ~40% compared to flat logs.</p>
-                    <div class="rounded-lg overflow-hidden border border-gray-800">
-                        <div class="bg-gray-900 px-4 py-2 text-xs text-gray-500 border-b border-gray-800">src/db.cpp (Migration Logic)</div>
-                        <pre><code class="language-cpp text-xs">db_->exec("CREATE TABLE IF NOT EXISTS commands ("
-          "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-          "cmd_text TEXT UNIQUE NOT NULL"
-          ");");
-
-db_->exec("CREATE TABLE IF NOT EXISTS executions ("
-          "id INTEGER PRIMARY KEY, "
-          "command_id INTEGER, "
-          "session_id TEXT, "
-          "cwd TEXT, "
-          "git_branch TEXT, "  // <-- The Secret Sauce
-          "exit_code INTEGER, "
-          "duration_ms INTEGER, "
-          "timestamp INTEGER, "
-          "FOREIGN KEY (command_id) REFERENCES commands (id)"
-          ");");</code></pre>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="text-xl font-bold mb-4 text-blue-500">The "Smart" Query</h3>
-                    <p class="text-gray-400 mb-4 text-sm">This single C++ function handles the logic for filtering by directory and Git branch dynamically. It uses FTS5 for speed.</p>
-                    <div class="rounded-lg overflow-hidden border border-gray-800">
-                        <div class="bg-gray-900 px-4 py-2 text-xs text-gray-500 border-b border-gray-800">src/db.cpp (Search Implementation)</div>
-                        <pre><code class="language-cpp text-xs">std::string sql = 
-    "SELECT MAX(c.id), c.cmd_text "
-    "FROM commands_fts fts "
-    "JOIN commands c ON fts.rowid = c.id "
-    "JOIN executions e ON e.command_id = c.id "
-    "WHERE commands_fts MATCH ? ";
-
-// Context Injection
-if (scope == SearchScope::DIRECTORY) {
-    sql += " AND e.cwd = ?";
-}
-else if (scope == SearchScope::BRANCH) {
-    // Only show commands run on 'feature/login'
-    sql += " AND e.git_branch = ?";
-}
-
-sql += " GROUP BY c.id ORDER BY MAX(e.timestamp) DESC LIMIT 5";</code></pre>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="text-xl font-bold mb-4 text-green-500">High-Performance IPC</h3>
-                    <p class="text-gray-400 mb-4 text-sm">The client sends requests to the daemon via a raw struct over a Unix Domain Socket.</p>
-                    <div class="rounded-lg overflow-hidden border border-gray-800">
-                        <div class="bg-gray-900 px-4 py-2 text-xs text-gray-500 border-b border-gray-800">src/daemon.cpp (Socket Handling)</div>
-                        <pre><code class="language-cpp text-xs">if (command == "SUGGEST") {
-    // Parse arguments from the binary protocol
-    std::string query (args[1]);
-    std::string scope_str (args[2]);
-    std::string ctx_val (args[3]); // CWD or Branch Name
-
-    // Resolve Git Branch via libgit2 if needed
-    if (scope_str == "branch") {
-        auto branch_opt = get_git_branch(ctx_val);
-        if (branch_opt) ctx_val = *branch_opt;
-    }
-
-    auto results = history.search(query, scope, ctx_val);
-    // Send back newline delimited results
-}</code></pre>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="text-xl font-bold mb-4 text-purple-500">Native LibGit2</h3>
-                    <p class="text-gray-400 mb-4 text-sm">We don't shell out to `git`. We link against `libgit2` for microsecond-level branch resolution.</p>
-                    <div class="rounded-lg overflow-hidden border border-gray-800">
-                        <div class="bg-gray-900 px-4 py-2 text-xs text-gray-500 border-b border-gray-800">src/git_utils.cpp</div>
-                        <pre><code class="language-cpp text-xs">std::optional<std::string> get_git_branch(const std::string& cwd) {
-    git_repository* repo = nullptr;
-    // Searches up the directory tree
-    int error = git_repository_open_ext(&repo, cwd.c_str(), 0, nullptr);
-    
-    if (error == 0) {
-        git_reference* head = nullptr;
-        git_repository_head(&head, repo);
-        const char* name = git_reference_shorthand(head);
-        return std::string(name);
-    }
-    return std::nullopt;
-}</code></pre>
-                    </div>
-                </div>
-
             </div>
         </div>
     </section>
 
     <section id="install" class="py-24 bg-panel">
         <div class="max-w-4xl mx-auto px-6">
-            <h2 class="text-3xl font-bold mb-8 text-white">Installation & Configuration</h2>
+            <h2 class="text-3xl font-bold mb-8 text-white">Get BSH</h2>
             
-            <div class="space-y-8">
-                <div>
-                    <h3 class="text-lg font-bold text-white mb-2">1. Requirements</h3>
-                    <ul class="list-disc list-inside text-gray-400 text-sm">
-                        <li>C++20 Compiler (GCC 10+ or Clang 10+)</li>
-                        <li>CMake 3.15+ & Ninja</li>
-                        <li>libgit2, sqlite3, openssl (dev headers)</li>
-                    </ul>
+            <div class="grid md:grid-cols-2 gap-6 mb-12">
+                <div class="bg-gray-900 p-6 rounded-xl border border-gray-800 hover:border-blue-500/50 transition">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fa-solid fa-beer-mug-empty text-orange-400 text-2xl"></i>
+                        <h3 class="text-xl font-bold text-white">macOS / Linux (Homebrew)</h3>
+                    </div>
+                    <div class="bg-black p-4 rounded border border-gray-800 font-mono text-sm text-gray-300">
+                        brew tap karthikeyjoshi/bsh<br>
+                        brew install bsh
+                    </div>
                 </div>
 
+                <div class="bg-gray-900 p-6 rounded-xl border border-gray-800 hover:border-blue-500/50 transition">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fa-brands fa-linux text-blue-400 text-2xl"></i>
+                        <h3 class="text-xl font-bold text-white">Arch Linux (AUR)</h3>
+                    </div>
+                    <div class="bg-black p-4 rounded border border-gray-800 font-mono text-sm text-gray-300">
+                        yay -S aur/bsh<br>
+                        <span class="text-gray-600"># or paru -S aur/bsh</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-8">
                 <div>
-                    <h3 class="text-lg font-bold text-white mb-2">2. Build from Source</h3>
+                    <h3 class="text-lg font-bold text-white mb-2">Build from Source (Fallback)</h3>
                     <div class="bg-black p-4 rounded border border-gray-800 font-mono text-sm text-gray-300">
                         git clone https://github.com/joshikarthikey/bsh.git<br>
-                        cd bsh<br>
-                        ./install.sh
+                        cd bsh && ./build.sh
                     </div>
                 </div>
 
                 <div>
-                    <h3 class="text-lg font-bold text-white mb-2">3. Import Existing History</h3>
-                    <p class="text-gray-400 text-sm mb-2">Don't lose your data. Migrate your `.zsh_history`:</p>
+                    <h3 class="text-lg font-bold text-white mb-2">Import Existing History</h3>
+                    <p class="text-gray-400 text-sm mb-2">Don't lose your data. Migrate your `.zsh_history` into the new relational schema:</p>
                     <div class="bg-black p-4 rounded border border-gray-800 font-mono text-sm text-gray-300">
                         python3 import_zsh.py
                     </div>
-                </div>
-
-                <div>
-                    <h3 class="text-lg font-bold text-white mb-2">4. Key Bindings</h3>
-                    <table class="w-full text-left text-sm border-collapse">
-                        <tr class="border-b border-gray-800">
-                            <th class="py-2 text-gray-500">Key</th>
-                            <th class="py-2 text-gray-500">Action</th>
-                        </tr>
-                        <tr class="border-b border-gray-800/50">
-                            <td class="py-2 font-mono text-blue-400">Alt/Option + 1-5</td>
-                            <td class="py-2 text-gray-300">Execute suggestion #1-5 instantly</td>
-                        </tr>
-                        <tr class="border-b border-gray-800/50">
-                            <td class="py-2 font-mono text-blue-400">Alt/Option + Shift + 1-5</td>
-                            <td class="py-2 text-gray-300">Insert suggestion into prompt</td>
-                        </tr>
-                        <tr class="border-b border-gray-800/50">
-                            <td class="py-2 font-mono text-blue-400">Ctrl + F</td>
-                            <td class="py-2 text-gray-300">Toggle "Success Only" Filter (Hide errors)</td>
-                        </tr>
-                        <tr>
-                            <td class="py-2 font-mono text-blue-400">Alt/Option + Arrows</td>
-                            <td class="py-2 text-gray-300">Cycle Context (Global &harr; Directory &harr; Branch)</td>
-                        </tr>
-                    </table>
                 </div>
             </div>
         </div>
@@ -473,25 +447,24 @@ sql += " GROUP BY c.id ORDER BY MAX(e.timestamp) DESC LIMIT 5";</code></pre>
     <footer class="border-t border-white/10 bg-black py-12">
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="text-center md:text-left">
-                <p class="font-bold text-white">BSH</p>
-                <p class="text-xs text-gray-500">University Project by Karthikey</p>
+                <p class="font-bold text-white">BSH <span class="text-gray-500 font-normal ml-2">v0.3.1</span></p>
+                <p class="text-xs text-gray-500">Maintained by Karthikey Joshi</p>
             </div>
             <div class="flex gap-6 text-gray-500 text-sm">
-                <a href="#" class="hover:text-white">License (MIT)</a>
-                <a href="#" class="hover:text-white">GitHub</a>
-                <a href="#" class="hover:text-white">Issues</a>
+                <a href="#" class="hover:text-white transition">License (MIT)</a>
+                <a href="https://github.com/joshikarthikey/bsh" class="hover:text-white transition">GitHub</a>
+                <a href="https://github.com/joshikarthikey/bsh/issues" class="hover:text-white transition">Issues</a>
             </div>
-            <div class="text-xs text-gray-600 font-mono">
-                Running in Client-Daemon Mode
+            <div class="text-xs text-gray-600 font-mono flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
+                Daemon Running
             </div>
         </div>
     </footer>
 
     <script>
-        // 1. Initialize Highlight.js
         hljs.highlightAll();
 
-        // 2. GitHub Stats Fetcher
         async function fetchStats() {
             const el = document.getElementById('github-stars-nav');
             try {
@@ -500,26 +473,26 @@ sql += " GROUP BY c.id ORDER BY MAX(e.timestamp) DESC LIMIT 5";</code></pre>
                 const data = await res.json();
                 el.innerText = `${data.stargazers_count} Stars`;
             } catch (e) {
-                el.innerText = "GitHub"; // Fallback text
+                el.innerText = "GitHub";
             }
         }
         fetchStats();
 
-        // 3. Time Saved Counter Animation
+        // Time Saved Counter Animation
         const counter = document.getElementById('ms-saved');
         let count = 0;
-        const target = 107.02; 
+        const target = 153.22; // Avg savings approx
         const interval = setInterval(() => {
             if (count >= target) {
                 count = target;
                 clearInterval(interval);
             } else {
-                count += 1.3;
+                count += 1.8;
             }
             counter.innerText = count.toFixed(2);
         }, 15);
 
-        // 4. Session Uptime Timer
+        // Session Uptime Timer
         const uptimeEl = document.getElementById('session-timer');
         let uptimeSeconds = 0;
         function formatTime(totalSeconds) {
@@ -533,10 +506,10 @@ sql += " GROUP BY c.id ORDER BY MAX(e.timestamp) DESC LIMIT 5";</code></pre>
             uptimeEl.innerText = formatTime(uptimeSeconds);
         }, 1000);
 
-        // 5. Chart.js Configuration with LINEAR X-Axis
+        // Chart.js Configuration
         const ctx = document.getElementById('benchmarkChart').getContext('2d');
         const gradientBSH = ctx.createLinearGradient(0, 0, 0, 400);
-        gradientBSH.addColorStop(0, 'rgba(16, 185, 129, 0.5)'); // Green
+        gradientBSH.addColorStop(0, 'rgba(16, 185, 129, 0.5)'); 
         gradientBSH.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
 
         new Chart(ctx, {
@@ -544,14 +517,15 @@ sql += " GROUP BY c.id ORDER BY MAX(e.timestamp) DESC LIMIT 5";</code></pre>
             data: {
                 datasets: [
                     {
-                        label: 'BSH (Daemon)',
+                        label: 'BSH (v0.3 Native IPC)',
                         data: [
-                            {x: 10000, y: 2.24},
-                            {x: 50000, y: 2.23},
-                            {x: 100000, y: 2.47},
-                            {x: 500000, y: 2.63}
+                            {x: 10000, y: 2.53},
+                            {x: 50000, y: 2.98},
+                            {x: 100000, y: 3.64},
+                            {x: 250000, y: 2.97},
+                            {x: 500000, y: 5.31}
                         ],
-                        borderColor: '#10b981', // Tailwind Green-500
+                        borderColor: '#10b981', 
                         backgroundColor: gradientBSH,
                         borderWidth: 3,
                         pointBackgroundColor: '#fff',
@@ -561,40 +535,43 @@ sql += " GROUP BY c.id ORDER BY MAX(e.timestamp) DESC LIMIT 5";</code></pre>
                     {
                         label: 'Atuin',
                         data: [
-                            {x: 10000, y: 10.88},
-                            {x: 50000, y: 10.89},
-                            {x: 100000, y: 11.06},
-                            {x: 500000, y: 12.97}
+                            {x: 10000, y: 8.16},
+                            {x: 50000, y: 15.29},
+                            {x: 100000, y: 9.00},
+                            {x: 250000, y: 10.93},
+                            {x: 500000, y: 15.58}
                         ],
-                        borderColor: '#3b82f6', // Tailwind Blue-500
+                        borderColor: '#3b82f6', 
                         borderWidth: 2,
                         pointRadius: 3,
                         borderDash: [5, 5]
                     },
                     {
+                        label: 'FZF',
+                        data: [
+                            {x: 10000, y: 5.95},
+                            {x: 50000, y: 11.51},
+                            {x: 100000, y: 23.80},
+                            {x: 250000, y: 55.66},
+                            {x: 500000, y: 126.97}
+                        ],
+                        borderColor: '#ef4444', 
+                        borderWidth: 2,
+                        pointRadius: 3
+                    },
+                    {
                         label: 'Grep (Disk I/O)',
                         data: [
-                            {x: 10000, y: 3.96},
-                            {x: 50000, y: 11.51},
-                            {x: 100000, y: 18.81},
-                            {x: 500000, y: 84.41}
+                            {x: 10000, y: 4.70},
+                            {x: 50000, y: 19.17},
+                            {x: 100000, y: 34.61},
+                            {x: 250000, y: 105.99},
+                            {x: 500000, y: 236.74}
                         ],
-                        borderColor: '#9ca3af', // Gray-400
+                        borderColor: '#9ca3af', 
                         borderWidth: 2,
                         pointRadius: 3,
                         borderDash: [2, 2]
-                    },
-                    {
-                        label: 'FZF',
-                        data: [
-                            {x: 10000, y: 7.63},
-                            {x: 50000, y: 13.47},
-                            {x: 100000, y: 23.14},
-                            {x: 500000, y: 109.65}
-                        ],
-                        borderColor: '#ef4444', // Red-500
-                        borderWidth: 2,
-                        pointRadius: 3
                     }
                 ]
             },
@@ -628,7 +605,7 @@ sql += " GROUP BY c.id ORDER BY MAX(e.timestamp) DESC LIMIT 5";</code></pre>
                         title: { display: true, text: 'Latency (ms)', color: '#6b7280' }
                     },
                     x: {
-                        type: 'linear', // Key change for constant interval representation
+                        type: 'linear', 
                         grid: { color: '#18181b' },
                         ticks: { 
                             color: '#6b7280', 
@@ -643,7 +620,6 @@ sql += " GROUP BY c.id ORDER BY MAX(e.timestamp) DESC LIMIT 5";</code></pre>
                     axis: 'x',
                     intersect: false
                 }
-
             }
         });
     </script>
